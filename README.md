@@ -5,74 +5,61 @@
   <img alt="resume" src="docs/images/brand/wordmark-light.svg" height="52">
 </picture>
 
-# resume
+# Younghwan Chae — Resume
 
-**LaTeX résumé for ML/AI, numerical optimization, and quantitative trading roles — built automatically into English and Korean PDFs.**
+**LaTeX resume for ML/AI, numerical optimization, and quant roles — built automatically into English and Korean PDFs.**
 
-PhD-trained ML/AI and optimization engineer specializing in Physical AI, sensor fusion, and real-time embedded inference, with **6 peer-reviewed publications and 10 patent applications**.
+PhD in numerical optimization building Physical AI, surrogate optimization, LLM agent orchestration, and open-source quant systems, with **6 peer-reviewed papers** and **10 patent applications**.
 
 [![Build Resume PDFs](https://github.com/younghwan91/resume/actions/workflows/build.yml/badge.svg)](https://github.com/younghwan91/resume/actions/workflows/build.yml)
 [![Latest Release](https://img.shields.io/github/v/release/younghwan91/resume?label=latest%20release)](https://github.com/younghwan91/resume/releases/latest)
-[![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC_BY--NC--ND_4.0-lightgrey.svg)](LICENSE)
 
-[Download](#download) · [Highlights](#highlights) · [LinkedIn](https://www.linkedin.com/in/younghwan-chae/) · [GitHub](https://github.com/younghwan91) · [Homepage](https://younghwan91.github.io/) · [Email](mailto:chyohw97@gmail.com)
+[Download](#download) · [Highlights](#highlights) · [Projects](#selected-projects) · [Build](#building-locally) · [LinkedIn](https://www.linkedin.com/in/younghwan-chae/) · [GitHub](https://github.com/younghwan91) · [Homepage](https://younghwan91.github.io/) · [Email](mailto:chyohw97@gmail.com)
 
 </div>
 
 ## Download
 
-PDFs are built and published automatically on every push to `main` via [`.github/workflows/build.yml`](.github/workflows/build.yml).
+PDFs are built and published on every push to `main` via [`.github/workflows/build.yml`](.github/workflows/build.yml).
 
-| Version | English | Korean |
-|---------|---------|--------|
-| **Engineer** (ML, optimization, Physical AI) | [resume_en.pdf](https://github.com/younghwan91/resume/releases/latest/download/resume_en.pdf) | [resume_ko.pdf](https://github.com/younghwan91/resume/releases/latest/download/resume_ko.pdf) |
-| **Quant** (quant research projects first) | [resume_quant_en.pdf](https://github.com/younghwan91/resume/releases/latest/download/resume_quant_en.pdf) | [resume_quant_ko.pdf](https://github.com/younghwan91/resume/releases/latest/download/resume_quant_ko.pdf) |
+| Track | English | Korean |
+|---|---|---|
+| **Engineer** (`en/`, `ko/`) — ML, optimization, Physical AI | [resume_en.pdf](https://github.com/younghwan91/resume/releases/latest/download/resume_en.pdf) | [resume_ko.pdf](https://github.com/younghwan91/resume/releases/latest/download/resume_ko.pdf) |
+| **Quant** (`quant/en/`, `quant/ko/`) — quant research projects first | [resume_quant_en.pdf](https://github.com/younghwan91/resume/releases/latest/download/resume_quant_en.pdf) | [resume_quant_ko.pdf](https://github.com/younghwan91/resume/releases/latest/download/resume_quant_ko.pdf) |
 
 ## Highlights
 
-- **4D radar DoA estimation** — 2× angular resolution over the prior baseline
-- **Radar-camera fusion** — 51% reduction in measurement error
-- **6 peer-reviewed papers** (IEEE/Springer/Elsevier) and **10 patent applications**
-- **Core competencies:** numerical optimization · sensor fusion · computer vision · embedded inference
+- **Doosan Robotics — Principal Data Scientist & ML Engineer, Physical AI Platform Team** (`Aug 2025–Present`): owns the robotic sanding solution (CAD-free RBF surface fitting at sub-0.5 mm RMSE, **NVIDIA PhysicsNeMo** surrogates ~15,000× faster than FEM trained on FEM-calibrated **NVIDIA Newton** data, measured roughness Ra within **7%** of target) and builds **LLM agent tool orchestration** (`Agentic Robot OS`), depalletizing vision (`RF-DETR` LoRA + `SAM`, `94.2%` mAP@0.5), and single-camera imitation-learning pipelines.
+- **bitsensing Inc. — AI Perception & Sensor Fusion Engineer** (`Aug 2022–Aug 2025`): cut camera/radar fusion RMSE by **51%** and shipped 256-target **IMM/Kalman** multi-object tracking across 12 lanes to mass production (**~200 units in 8 countries**); built **PV-RCNN** / **TensorRT INT8** 3D radar perception on NVIDIA Jetson and deep-learning DoA super-resolution (**2×** angular resolution).
+- **Next Securities — API Development Ambassador** (`2026`): selected ahead of the US-equity REST API beta based on open-source quant optimization, overfitting-control, and live execution repositories on GitHub.
+- **PhD in Numerical Optimization — University of Pretoria** (`2017–2021`): developed **GOALS** gradient-only line searches, sub-dimensional surrogates, and combinatorial sensor placement (~10²⁶ candidate layouts); South African National Mathematics Olympiad **Top 100** (2nd in province).
+- **Publications & Patents**: **6 peer-reviewed papers** (*IEEE Sensors Journal* ×2, *IEEE RadarConf*, *Applied Intelligence*, *Advances in AI Reviews*, *Engineering Structures*) and **10 patent applications** (domestic & US/EP).
 
 ## Selected Projects
 
-Independent side projects, unrelated to my day job — applying the same optimization and noisy-signal estimation toolkit used in sensor perception to financial markets, as a demonstration of technical range rather than a change in focus:
+Independent open-source quant engineering applying numerical optimization, statistical overfitting gates, and noisy-signal estimation to financial markets:
 
 | Project | Description |
-|---------|-------------|
-| [**quantbox**](https://github.com/younghwan91/quantbox) | Binance USDT-M futures VR squeeze trading system with no-look-ahead guarantees and backtest/live parity |
-| [**swing-it**](https://github.com/younghwan91/swing-it) | KOSPI/KOSDAQ alpha validation framework — judged on the per-trade distribution with random null controls, purged CV, and Deflated Sharpe |
-| [**portfolio-research**](https://github.com/younghwan91/portfolio-research) | US equity factor engine + tactical asset allocation, gated by walk-forward validation (Deflated Sharpe, PBO) |
+|---|---|
+| [**portfolio-research**](https://github.com/younghwan91/portfolio-research) | 158-factor US equity DSL and expanding-window walk-forward optimizer on point-in-time data including delistings (20,931 tickers, 1997–2026), gated by Deflated Sharpe and PBO |
+| [**quantbox**](https://github.com/younghwan91/quantbox) | Binance USDT-M perpetuals trading system with server-side Algo Orders, strict look-ahead prevention, and out-of-sample research notes ([`crypto-quant-insights`](https://github.com/younghwan91/crypto-quant-insights)) |
+| [**swing-it**](https://github.com/younghwan91/swing-it) | KOSPI/KOSDAQ 8-gate alpha validation framework judging per-trade R distributions with random negative controls enforced in CI, purged walk-forward, and Deflated Sharpe |
+| [**quant-airflow**](https://github.com/younghwan91/quant-airflow) | 21 Airflow DAGs loading KOSPI/KOSDAQ prices, flows, earnings, and consensus into TimescaleDB with delisted backfills (4,169 delisted vs 2,646 listed) |
+| [**automated-stock-trading-systems**](https://github.com/younghwan91/automated-stock-trading-systems) | Event-driven Python re-implementation of L. Bensdorp's seven non-correlated systems with circular block-bootstrap Monte Carlo and walk-forward checks |
 
-**Supporting data infrastructure:** [quant-airflow](https://github.com/younghwan91/quant-airflow) · [krx-quant-core](https://github.com/younghwan91/krx-quant-core) · [kiwoom-client](https://github.com/younghwan91/kiwoom-client) · [krx-fundamentals-client](https://github.com/younghwan91/krx-fundamentals-client) · [krx-news-client](https://github.com/younghwan91/krx-news-client)
-
-## Repository Layout
-
-```text
-resume/
-├── en/resume.tex              # Engineer version, English
-├── ko/resume.tex              # Engineer version, Korean (requires kotex)
-├── quant/en/resume.tex        # Quant version, English
-├── quant/ko/resume.tex        # Quant version, Korean (requires kotex)
-└── .github/workflows/
-    └── build.yml              # CI: builds and releases PDFs on push to main
-```
+**Supporting libraries & data clients:** [`krx-quant-core`](https://github.com/younghwan91/krx-quant-core) · [`kiwoom-client`](https://github.com/younghwan91/kiwoom-client) · [`krx-fundamentals-client`](https://github.com/younghwan91/krx-fundamentals-client) · [`krx-news-client`](https://github.com/younghwan91/krx-news-client)
 
 ## Building Locally
 
-**Requirements:** a LaTeX distribution with XeLaTeX support (e.g., [TeX Live](https://www.tug.org/texlive/) or [MiKTeX](https://miktex.org/)).
+Requires Python 3 and [Tectonic](https://tectonic-typesetting.github.io/) at `./tectonic` (CI builds with `latexmk` in XeLaTeX mode via [`.github/workflows/build.yml`](.github/workflows/build.yml)):
 
 ```bash
-# English / Korean engineer versions (Korean requires the kotex package)
-cd en && xelatex resume.tex
-cd ko && xelatex resume.tex
+# Verify shared sections match between engineer and quant tracks
+python3 scripts/check_shared.py
 
-# Quant versions: same, in quant/en and quant/ko
+# Compile all four PDFs
+./tectonic -X compile en/resume.tex
+./tectonic -X compile ko/resume.tex
+./tectonic -X compile quant/en/resume.tex
+./tectonic -X compile quant/ko/resume.tex
 ```
-
-CI builds all four files with `latexmk` in XeLaTeX mode; using `latexmk -xelatex resume.tex` locally will more closely match the CI environment.
-
-## License
-
-CC BY-NC-ND 4.0 — see [LICENSE](LICENSE).
