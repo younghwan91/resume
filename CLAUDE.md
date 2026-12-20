@@ -39,3 +39,9 @@ uv run -q --with pymupdf python -I -c "import pymupdf,sys; [print(f, pymupdf.ope
 - 국문판: 어색한 음차(서로게이트 등)보다 영어 원어를 쓴다.
 - 공개 레포다 — 휴대폰 번호·거주 도시·회사 내부 정보는 넣지 않는다. 이메일·LinkedIn·GitHub 는 공개 OK.
 - README 에 요청 없는 섹션(License 등)을 덧붙이지 않는다.
+
+## Branches (git flow)
+
+- Work PRs (`feat/`, `fix/`, `docs/`, `chore/`) target `develop` and squash-merge.
+- `main` takes only `release/x.y.z` (merge commit, then tag `vx.y.z`) and `hotfix/` (then merge `main` back into `develop`).
+- Both branches are protected by rulesets ("main via PR", "develop via PR"), with strict status checks; direct pushes are rejected.
