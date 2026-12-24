@@ -13,6 +13,7 @@
 \usepackage{verbatim}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Younghwan Chae - Resume}, pdfauthor={Younghwan Chae}, pdflang={en}}
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
@@ -38,7 +39,7 @@
 
 %-------------------------
 % Custom commands
-\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeItem}[1]{\item\small{{#1\vspace{-2pt}}}}
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
@@ -56,13 +57,16 @@
 }
 
 \newcommand{\resumeProjectHeading}[2]{
-    \item
+    \needspace{4\baselineskip}\item
     \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
       \small#1 & #2 \\
     \end{tabular*}\vspace{-7pt}
 }
 
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+% "ffi" 합자는 PDF 텍스트에서 U+FB00 으로 추출돼 검색·ATS 가 단어를 놓친다
+\newcommand{\ffi}{f\kern0pt fi}
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
@@ -134,7 +138,7 @@ PhD in numerical optimization (Mechanical Engineering, University of Pretoria) w
         \resumeItem{Cut camera/radar fusion RMSE by \textbf{51\%} by solving the calibration as \textbf{non-linear reprojection-error minimization} with camera calibration and \textbf{multi-view geometry}; also trained multi-camera + radar BEV fusion models, both geometry-based and transformer-based (BEVFusion), estimating 3D boxes (position and heading), with LiDAR used only as ground truth}
         \resumeItem{\textbf{Large-scale multi-object tracking} of up to \textbf{256 targets across 12 lanes}: per-frame Hungarian-based SORT assignment combined with \textbf{IMM/Kalman} sequential state estimation, running on an embedded system; related paper on track-based radar/vision fusion (\textit{IEEE Sensors Journal} '25, co-first author)}
         \resumeItem{Shipped to \textbf{mass production} (\textbf{$\sim$200 radar units in 8 countries}); \textbf{TensorRT} edge-optimized; stable in adverse weather}
-        \resumeItem{\textbf{Led} and productized auto-calibration motor control that holds the traffic radar's optimal field of view; used an IMU for sensor orientation and position}
+        \resumeItem{\textbf{Led} and productized auto-calibration motor control that holds the tra\ffi{}c radar's optimal field of view; used an IMU for sensor orientation and position}
         \resumeItem{Filed \textbf{3 patent applications} in sensor fusion and probabilistic object tracking}
       \resumeItemListEnd
 
@@ -178,7 +182,7 @@ PhD in numerical optimization (Mechanical Engineering, University of Pretoria) w
     \end{tabular*}\vspace{-7pt}
       \resumeItemListStart
         \resumeItem{Advisor (MEng, PhD): Daniel N. Wilke, co-author of \textit{Practical Mathematical Optimization} (Springer)}
-        \resumeItem{BEng thesis (2014): \textbf{FEM-based topology optimization} of a compliant plier maximizing force-transmission efficiency; 3D-printed and validated with strain gauges}
+        \resumeItem{BEng thesis (2014): \textbf{FEM-based topology optimization} of a compliant plier maximizing force-transmission e\ffi{}ciency; 3D-printed and validated with strain gauges}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
@@ -206,7 +210,7 @@ PhD in numerical optimization (Mechanical Engineering, University of Pretoria) w
       \textbf{[IEEE RadarConf '24]}\enspace H.I. Baek, \underline{Y. Chae}, H.S. Lim, et al. ``Implementation of deep learning-based kick gesture recognition using 60 GHz radar sensor.'' \\[1pt]
       \textbf{[Applied Intelligence '23]}\enspace \underline{Y. Chae}, D.N. Wilke, D. Kafka. ``Gradient-only surrogate to resolve learning rates for robust and consistent training of deep neural networks.'' \textit{Applied Intelligence} (Springer Nature). \\[1pt]
       \textbf{[Advances in AI Reviews '19]}\enspace \underline{Y. Chae}, D.N. Wilke. ``Sub-dimensional surrogates to solve high-dimensional optimization problems in machine learning.'' \textit{Advances in AI Reviews} (IFSA). \\[1pt]
-      \textbf{[Engineering Structures '17]}\enspace \underline{Y. Chae}, D.N. Wilke. ``Heuristic linear algebraic rank-variance formulation for efficient sensor placement.'' \textit{Engineering Structures} (Elsevier).
+      \textbf{[Engineering Structures '17]}\enspace \underline{Y. Chae}, D.N. Wilke. ``Heuristic linear algebraic rank-variance formulation for e\ffi{}cient sensor placement.'' \textit{Engineering Structures} (Elsevier).
     }}
  \end{itemize}
 
@@ -216,7 +220,7 @@ PhD in numerical optimization (Mechanical Engineering, University of Pretoria) w
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
       \textbf{2023}\enspace Sensor fusion for accurate environment perception; object recognition for unstructured task execution \\
-      \textbf{2023}\enspace Sensor data structuring and utilization for efficient environment information processing \\
+      \textbf{2023}\enspace Sensor data structuring and utilization for e\ffi{}cient environment information processing \\
       \textbf{2023}\enspace Sensor data quality enhancement via AI/ML-based signal processing \\
       \textbf{2023}\enspace Data acquisition and model robustness enhancement for AI model training \\
       \textbf{2023}\enspace Sensor data processing and perception system performance improvement \textit{(US, EP)} \\

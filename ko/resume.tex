@@ -34,6 +34,7 @@
 \usepackage[usenames,dvipsnames]{color}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={채영환 (Younghwan Chae) - 이력서}, pdfauthor={Younghwan Chae}, pdflang={ko}}
 \usepackage{fancyhdr}
 \usepackage{tabularx}
 \usepackage{geometry}
@@ -57,7 +58,7 @@
 }{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
 
 %-------------------------
-\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeItem}[1]{\item\small{{#1\vspace{-2pt}}}}
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
@@ -75,11 +76,14 @@
 }
 
 \newcommand{\resumeProjectHeading}[2]{
-    \item
+    \needspace{4\baselineskip}\item
     \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
       \small#1 & #2 \\
     \end{tabular*}\vspace{-7pt}
 }
+
+% "ffi" 합자는 PDF 텍스트에서 U+FB00 으로 추출돼 검색·ATS 가 단어를 놓친다
+\newcommand{\ffi}{f\kern0pt fi}
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
@@ -219,11 +223,11 @@
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
       \textbf{[IEEE Sensors Journal '25]}\enspace S. Kwak, \underline{Y. Chae}, M. Choi, et al. ``Improved accuracy of track-based integration of radar and vision sensors.'' \textit{IEEE Sensors Journal}, vol. 25, no. 10. \textit{(공동 1저자)} \\[3pt]
-      \textbf{[IEEE Sensors Journal '24]}\enspace C. Park, H.I. Baek, \underline{Y. Chae}, H.S. Lim, et al. ``Deep learning-based kick motion recognition in millimeter wave band radar system.'' \textit{IEEE Sensors Journal}, vol. 24, no. 19. \\[3pt]
-      \textbf{[IEEE RadarConf '24]}\enspace H.I. Baek, \underline{Y. Chae}, H.S. Lim, et al. ``Implementation of deep learning-based kick gesture recognition using 60 GHz radar sensor.'' \\[3pt]
+      \textbf{[IEEE Sensors Journal '24]}\enspace C. Park, H.I.~Baek, \underline{Y. Chae}, H.S.~Lim, et al. ``Deep learning-based kick motion recognition in millimeter wave band radar system.'' \textit{IEEE Sensors Journal}, vol. 24, no. 19. \\[3pt]
+      \textbf{[IEEE RadarConf '24]}\enspace H.I.~Baek, \underline{Y. Chae}, H.S.~Lim, et al. ``Implementation of deep learning-based kick gesture recognition using 60 GHz radar sensor.'' \\[3pt]
       \textbf{[Applied Intelligence '23]}\enspace \underline{Y. Chae}, D.N. Wilke, D. Kafka. ``Gradient-only surrogate to resolve learning rates for robust and consistent training of deep neural networks.'' \textit{Applied Intelligence} (Springer Nature). \\[3pt]
       \textbf{[Advances in AI Reviews '19]}\enspace \underline{Y. Chae}, D.N. Wilke. ``Sub-dimensional surrogates to solve high-dimensional optimization problems in machine learning.'' \textit{Advances in AI Reviews} (IFSA). \\[3pt]
-      \textbf{[Engineering Structures '17]}\enspace \underline{Y. Chae}, D.N. Wilke. ``Heuristic linear algebraic rank-variance formulation for efficient sensor placement.'' \textit{Engineering Structures} (Elsevier).
+      \textbf{[Engineering Structures '17]}\enspace \underline{Y. Chae}, D.N. Wilke. ``Heuristic linear algebraic rank-variance formulation for e\ffi{}cient sensor placement.'' \textit{Engineering Structures} (Elsevier).
     }}
  \end{itemize}
 
