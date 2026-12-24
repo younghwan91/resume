@@ -28,15 +28,12 @@
   \KoRS@flush@orig}
 \else \PackageWarningNoLine{resume}{xetexko internals changed; Korean spaces not patched}\fi
 \makeatother
-\usepackage{latexsym}
-\usepackage[empty]{fullpage}
 \usepackage{titlesec}
 \usepackage[usenames,dvipsnames]{color}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={채영환 (Younghwan Chae) - 이력서}, pdfauthor={Younghwan Chae}, pdflang={ko}}
 \usepackage{fancyhdr}
-\usepackage{tabularx}
 \usepackage{geometry}
 \usepackage{needspace}
 
@@ -44,13 +41,9 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyfoot{}
 \renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
 
-\urlstyle{same}
 \raggedbottom
-% \raggedright  (양쪽 정렬로 변경)
 \setlength{\tabcolsep}{0in}
 
 \titleformat{\section}{
@@ -94,7 +87,6 @@
 
 %-------------------------------------------
 \AtBeginDocument{\XeTeXlinebreakpenalty=10000 \emergencystretch=1.5em}
-\raggedbottom
 \begin{document}
 
 %-----------헤더-----------
