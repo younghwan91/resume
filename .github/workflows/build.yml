@@ -7,41 +7,48 @@ on:
     branches: [main, develop]
 
 permissions:
-  contents: write
+  contents: read
+
+# One run per ref at a time, so a slower, older main build does not overwrite newer release PDFs.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Check engineer/quant shared sections match
         run: python3 scripts/check_shared.py
 
       - name: Build English resume
-        uses: xu-cheng/latex-action@v3
+        uses: xu-cheng/latex-action@e2f99d4b3685b0da93f97e1b86ad8fab81105098 # v3
         with:
           root_file: resume.tex
           working_directory: en
           latexmk_use_xelatex: true
 
       - name: Build Korean resume
-        uses: xu-cheng/latex-action@v3
+        uses: xu-cheng/latex-action@e2f99d4b3685b0da93f97e1b86ad8fab81105098 # v3
         with:
           root_file: resume.tex
           working_directory: ko
           latexmk_use_xelatex: true
 
       - name: Build English quant resume
-        uses: xu-cheng/latex-action@v3
+        uses: xu-cheng/latex-action@e2f99d4b3685b0da93f97e1b86ad8fab81105098 # v3
         with:
           root_file: resume.tex
           working_directory: quant/en
           latexmk_use_xelatex: true
 
       - name: Build Korean quant resume
-        uses: xu-cheng/latex-action@v3
+        uses: xu-cheng/latex-action@e2f99d4b3685b0da93f97e1b86ad8fab81105098 # v3
         with:
           root_file: resume.tex
           working_directory: quant/ko
@@ -55,19 +62,33 @@ jobs:
           cp quant/ko/resume.pdf resume_quant_ko.pdf
 
       - name: Upload PDFs as artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: resume-pdfs
+          if-no-files-found: error
           path: |
             resume_en.pdf
             resume_ko.pdf
             resume_quant_en.pdf
             resume_quant_ko.pdf
 
-      - name: Release PDFs on push to main
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        uses: softprops/action-gh-release@v2
+  # Separate job so that only a push to main ever holds a write token.
+  release:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/download-artifact@v8
         with:
+          name: resume-pdfs
+
+      - name: Release PDFs
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+        with:
+          fail_on_unmatched_files: true
           tag_name: latest
           name: Latest Resume
           files: |
