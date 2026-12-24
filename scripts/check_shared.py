@@ -15,7 +15,8 @@ SKILLS = {"en": "Technical Skills", "ko": "기술 스택"}
 def load(name):
     """(프리앰블, [(섹션 제목, 본문)]) — 주석과 쪽 나눔 힌트는 무시한다."""
     text = (ROOT / name).read_text(encoding="utf-8")
-    text = re.sub(r"(?m)^[ \t]*(?:%|\\needspace).*\n", "", text)
+    text = re.sub(r"(?m)^[ \t]*%.*\n|\\needspace\{[^}]*\}", "", text)
+    text = re.sub(r"(?m)^[ \t]*\n", "", text)
     preamble, body = text.split(r"\begin{document}", 1)
     parts = re.split(r"(?m)^\\section\{", body.split(r"\end{document}")[0])[1:]
     return preamble, [(p.split("}", 1)[0], p.strip()) for p in parts]

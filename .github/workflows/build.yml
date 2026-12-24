@@ -25,7 +25,7 @@ jobs:
 
       - name: Check engineer/quant shared parts match
         run: |
-          python3 scripts/test_check_shared.py
+          python3 scripts/test_checks.py
           python3 scripts/check_shared.py
 
       # Pull requests only: a link that breaks elsewhere must not block publishing.
