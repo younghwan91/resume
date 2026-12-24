@@ -23,8 +23,15 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check engineer/quant shared sections match
-        run: python3 scripts/check_shared.py
+      - name: Check engineer/quant shared parts match
+        run: |
+          python3 scripts/test_check_shared.py
+          python3 scripts/check_shared.py
+
+      # Pull requests only: a link that breaks elsewhere must not block publishing.
+      - name: Check links
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/check_links.py
 
       - name: Build English resume
         uses: xu-cheng/latex-action@e2f99d4b3685b0da93f97e1b86ad8fab81105098 # v3

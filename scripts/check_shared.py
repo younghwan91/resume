@@ -1,31 +1,54 @@
-"""엔지니어판과 퀀트판의 공통 섹션(경력·학력·논문·특허·수상)이 같은지 검사한다."""
-import re, sys
+"""엔지니어판과 퀀트판에서 같아야 하는 부분이 같은지 검사한다.
 
+경력·학력·논문·특허·수상 본문, 기술 섹션(줄 순서와 Quant Research 줄은 달라도 된다), 프리앰블(PDF 제목 제외).
+"""
+import difflib, pathlib, re, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHARED = {
     "en": ["Experience", "Education", "Publications", "Patent Applications", "Awards"],
     "ko": ["경력", "학력", "주요 논문", "특허 출원", "수상 경력"],
 }
+SKILLS = {"en": "Technical Skills", "ko": "기술 스택"}
 
 
-def sections(path):
-    text = open(path, encoding="utf-8").read()
-    text = text[: text.index(r"\end{document}")]
-    parts = re.split(r"(?m)^\\section\{", text)[1:]
-    out = {}
-    for part in parts:
-        title = part.split("}", 1)[0]
-        body = re.sub(r"(?m)^%.*\n|^\\needspace.*\n", "", part)  # 주석·쪽 나눔 힌트는 무시
-        out[title] = body.strip()
-    return out
+def load(name):
+    """(프리앰블, [(섹션 제목, 본문)]) — 주석과 쪽 나눔 힌트는 무시한다."""
+    text = (ROOT / name).read_text(encoding="utf-8")
+    text = re.sub(r"(?m)^[ \t]*(?:%|\\needspace).*\n", "", text)
+    preamble, body = text.split(r"\begin{document}", 1)
+    parts = re.split(r"(?m)^\\section\{", body.split(r"\end{document}")[0])[1:]
+    return preamble, [(p.split("}", 1)[0], p.strip()) for p in parts]
 
 
-bad = 0
-for lang, names in SHARED.items():
-    eng, quant = sections(f"{lang}/resume.tex"), sections(f"quant/{lang}/resume.tex")
-    for name in names:
-        e = next((v for k, v in eng.items() if k.startswith(name)), None)
-        q = next((v for k, v in quant.items() if k.startswith(name)), None)
-        if e is None or q is None or e != q:
-            bad += 1
-            print(f"MISMATCH {lang}: section '{name}' differs between {lang}/ and quant/{lang}/")
-sys.exit(1 if bad else 0)
+def find(name, sections, title):
+    hits = [body for t, body in sections if t.startswith(title)]
+    if len(hits) != 1:
+        print(f"{name}: section '{title}' found {len(hits)} times, expected once")
+        return None
+    return hits[0]
+
+
+def same(what, lang, a, b):
+    if a == b:
+        return True
+    print(f"MISMATCH: {what} differs")
+    print(*difflib.unified_diff(a.splitlines(), b.splitlines(), f"{lang}/", f"quant/{lang}/", "", "", 0, ""), sep="\n")
+    return False
+
+
+ok = True
+for lang, titles in SHARED.items():
+    files = f"{lang}/resume.tex", f"quant/{lang}/resume.tex"
+    (pre_e, eng), (pre_q, quant) = map(load, files)
+    pre_e, pre_q = (re.sub(r"pdftitle=\{.*?\}", "", p) for p in (pre_e, pre_q))
+    ok &= same(f"{lang} preamble", lang, pre_e, pre_q)
+    for title in titles + [SKILLS[lang]]:
+        e, q = find(files[0], eng, title), find(files[1], quant, title)
+        if e is None or q is None:
+            ok = False
+            continue
+        if title == SKILLS[lang]:
+            e, q = ("\n".join(sorted(l for l in s.splitlines() if r"\textbf{Quant Research}" not in l)) for s in (e, q))
+        ok &= same(f"{lang} section '{title}'", lang, e, q)
+sys.exit(0 if ok else 1)

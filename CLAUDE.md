@@ -30,7 +30,8 @@ uv run -q --with pymupdf python -I -c "import pymupdf,sys; [print(f, pymupdf.ope
 - 엔지니어판: 요약은 최적화 → 비트센싱 → 두산 → LLM 에이전트 흐름, 퀀트 프로젝트는 3줄 요약 섹션(경력 뒤), 기술에 Quant Research 줄 없음.
 - 퀀트판: 퀀트 중심 요약, 퀀트 리서치 프로젝트 전체(5건)를 경력 앞에, 기술은 Optimization·Quant Research 줄이 맨 위.
 - 경력·학력·논문·특허·수상 본문은 네 파일이 같다 — 사실을 고치면 네 파일을 같은 커밋에서 고친다.
-  `python3 scripts/check_shared.py` 가 대조한다(CI 첫 단계, 다르면 빌드 실패).
+  `python3 scripts/check_shared.py` 가 기술 섹션·프리앰블까지 대조한다(CI 첫 단계, 다르면 빌드 실패).
+  PR 에서는 `scripts/check_links.py` 가 없어진 링크(404·410)를 막는다.
 - 둘 다 해당 트랙의 통합판(superset)이다: 쪽수·관련성 때문에 빼지 않는다. 공개 불가 정보(전화, 사내 일정·내부 벤치마크·인프라)만 뺀다.
 
 ## 내용 규칙
