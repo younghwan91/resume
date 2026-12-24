@@ -34,6 +34,7 @@
 \usepackage[usenames,dvipsnames]{color}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={채영환 (Younghwan Chae) - 이력서 (퀀트)}, pdfauthor={Younghwan Chae}, pdflang={ko}}
 \usepackage{fancyhdr}
 \usepackage{tabularx}
 \usepackage{geometry}
@@ -57,7 +58,7 @@
 }{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
 
 %-------------------------
-\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeItem}[1]{\item\small{{#1\vspace{-2pt}}}}
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
@@ -75,11 +76,14 @@
 }
 
 \newcommand{\resumeProjectHeading}[2]{
-    \item
+    \needspace{4\baselineskip}\item
     \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
       \small#1 & #2 \\
     \end{tabular*}\vspace{-7pt}
 }
+
+% "ffi" 합자는 PDF 텍스트에서 U+FB00 으로 추출돼 검색·ATS 가 단어를 놓친다
+\newcommand{\ffi}{f\kern0pt fi}
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
@@ -122,14 +126,14 @@
     \resumeProjectHeading
         {\textbf{미국 주식 팩터 포트폴리오 최적화 및 과적합 검증 엔진} $|$ \emph{Python, DuckDB} $|$ \normalfont{\href{https://github.com/younghwan91/portfolio-research}{\underline{github}}}}{2025 -- 2026}
         \resumeItemListStart
-          \resumeItem{상장폐지 종목을 포함한 point-in-time 데이터(미국 \textbf{20,931종목}, 1997--2026) 위에 팩터 158개를 담은 선언형 DSL과 확장 윈도 \textbf{walk-forward} 최적화 엔진 구축 --- 학습 5년 + embargo 21일, 폴드마다 파라미터 재탐색(grid, random, GP-EI 베이지안 탐색 구현), 테스트 543개}
+          \resumeItem{상장폐지 종목을 포함한 point-in-time 데이터(미국 \textbf{20,931종목}, 1997--2026) 위에 팩터 158개를 담은 선언형 DSL과 확장 윈도 \textbf{walk-forward} 최적화 엔진 구축 --- 최소 학습 5년 + embargo 21일, 폴드마다 파라미터 재탐색(grid, random, GP-EI 베이지안 탐색 구현), 테스트 543개}
           \resumeItem{채택 전략(대형주 5팩터 + 200일 이동평균 타이밍, 균등가중)의 walk-forward 성과(2002.12--2026.08, 24폴드, 폴드당 grid 3회 = 72회 시행, 슬리피지 15bp): CAGR \textbf{16.34\%}(SPY 11.66\%), Sharpe \textbf{0.727}(0.418), MDD \textbf{$-$24.3\%}($-$55.2\%)}
           \resumeItem{시행 횟수를 반영한 \textbf{Deflated Sharpe}와 CSCV 기반 \textbf{PBO}로 과적합 검증 및 기각 관문 운영 --- 채택 전략 DSR 0.996(파라미터 72회), 0.982(전략 35회), PBO 0.303(35개 구성, S=16); 18개 ETF 전술배분의 사전등록 9개 구성은 PBO 0.770으로 전부 기각, DSR 관문에서 후보 20개 이상 기각}
           \resumeItem{MVO, Black-Litterman, 리스크 패리티, HRP 비중 최적화를 구현해 walk-forward로 비교했으나 균등가중(1/N)을 넘지 못해 기각(비중 최적화 탐색 시 CAGR 16.9\%$\to$12.7\%); 최소 주가, 거래대금, 슬리피지 가드를 켜자 Sharpe 1.047$\to$$-$0.224로 무너진 마이크로캡 전략도 철회}
         \resumeItemListEnd
 
     \resumeProjectHeading
-        {\textbf{암호화폐 선물 실거래 시스템} $|$ \emph{Python, asyncio} $|$ \normalfont{\href{https://github.com/younghwan91/binance-quant-engine}{\underline{엔진 (공개)}}, \href{https://github.com/younghwan91/crypto-quant-insights}{\underline{리서치 노트}}}}{2024 -- 현재}
+        {\textbf{암호화폐 선물 실거래 시스템} $|$ \emph{Python, asyncio} $|$ \normalfont{\href{https://pypi.org/project/binance-quant-engine/}{\underline{엔진 (공개)}}, \href{https://github.com/younghwan91/crypto-quant-insights}{\underline{리서치 노트}}}}{2024 -- 현재}
         \resumeItemListStart
           \resumeItem{Binance USDT-M 무기한 선물 멀티전략 실거래 시스템을 직접 구축 및 운용(비공개 시스템, 테스트 2,339개) --- 손절과 익절은 거래소 서버사이드 Algo Order로 걸고, 손절 1회 손실이 계좌의 1\%가 되도록 레버리지를 역산하는 리스크 기반 사이징 적용}
           \resumeItem{백테스트와 실거래가 같은 전략 코드를 쓰고 완료된 봉만 전략에 넘겨 look-ahead 편향을 구조적으로 막는 엔진 계층을 분리해 공개(\textbf{binance-quant-engine}: PyPI, MCP 서버, 테스트 30개)}
@@ -154,7 +158,7 @@
     \resumeProjectHeading
         {\textbf{Bensdorp 7개 비상관 시스템 백테스터 (재구현)} $|$ \emph{Python, pandas, NumPy} $|$ \normalfont{\href{https://github.com/younghwan91/automated-stock-trading-systems}{\underline{github}}}}{2026}
         \resumeItemListStart
-          \resumeItem{L. Bensdorp 저서의 7개 시스템(롱/숏, 추세추종/평균회귀, 재난 헤지)을 event-driven 백테스터로 교육용 재구현 --- 합성 유니버스에서 개별 시스템은 모두 MAR 0.6 미만, 결합 구성은 모두 0.95 이상, 최강 단일 시스템 대비 MDD 약 1/3; 테스트 31개}
+          \resumeItem{L.~Bensdorp 저서의 7개 시스템(롱/숏, 추세추종/평균회귀, 재난 헤지)을 event-driven 백테스터로 교육용 재구현 --- 합성 유니버스에서 개별 시스템은 모두 MAR 0.6 미만, 결합 구성은 모두 0.95 이상, 최강 단일 시스템 대비 MDD 약 1/3; 테스트 31개}
           \resumeItem{강건성 검증: 10일 고정 블록 순환 부트스트랩 몬테카를로(iid 리샘플링이 지우는 자기상관 보존)와 사이징 민감도 격자 수행; 리스크 비율을 IS에서 최적화해도 OOS에서는 고정 2\% 기준선과 같거나 밑돎을 walk-forward로 확인 --- 엣지는 사이징 튜닝이 아니라 시스템 설계에서 나옴}
         \resumeItemListEnd
 
@@ -257,11 +261,11 @@
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
       \textbf{[IEEE Sensors Journal '25]}\enspace S. Kwak, \underline{Y. Chae}, M. Choi, et al. ``Improved accuracy of track-based integration of radar and vision sensors.'' \textit{IEEE Sensors Journal}, vol. 25, no. 10. \textit{(공동 1저자)} \\[3pt]
-      \textbf{[IEEE Sensors Journal '24]}\enspace C. Park, H.I. Baek, \underline{Y. Chae}, H.S. Lim, et al. ``Deep learning-based kick motion recognition in millimeter wave band radar system.'' \textit{IEEE Sensors Journal}, vol. 24, no. 19. \\[3pt]
-      \textbf{[IEEE RadarConf '24]}\enspace H.I. Baek, \underline{Y. Chae}, H.S. Lim, et al. ``Implementation of deep learning-based kick gesture recognition using 60 GHz radar sensor.'' \\[3pt]
+      \textbf{[IEEE Sensors Journal '24]}\enspace C. Park, H.I.~Baek, \underline{Y. Chae}, H.S.~Lim, et al. ``Deep learning-based kick motion recognition in millimeter wave band radar system.'' \textit{IEEE Sensors Journal}, vol. 24, no. 19. \\[3pt]
+      \textbf{[IEEE RadarConf '24]}\enspace H.I.~Baek, \underline{Y. Chae}, H.S.~Lim, et al. ``Implementation of deep learning-based kick gesture recognition using 60 GHz radar sensor.'' \\[3pt]
       \textbf{[Applied Intelligence '23]}\enspace \underline{Y. Chae}, D.N. Wilke, D. Kafka. ``Gradient-only surrogate to resolve learning rates for robust and consistent training of deep neural networks.'' \textit{Applied Intelligence} (Springer Nature). \\[3pt]
       \textbf{[Advances in AI Reviews '19]}\enspace \underline{Y. Chae}, D.N. Wilke. ``Sub-dimensional surrogates to solve high-dimensional optimization problems in machine learning.'' \textit{Advances in AI Reviews} (IFSA). \\[3pt]
-      \textbf{[Engineering Structures '17]}\enspace \underline{Y. Chae}, D.N. Wilke. ``Heuristic linear algebraic rank-variance formulation for efficient sensor placement.'' \textit{Engineering Structures} (Elsevier).
+      \textbf{[Engineering Structures '17]}\enspace \underline{Y. Chae}, D.N. Wilke. ``Heuristic linear algebraic rank-variance formulation for e\ffi{}cient sensor placement.'' \textit{Engineering Structures} (Elsevier).
     }}
  \end{itemize}
 
