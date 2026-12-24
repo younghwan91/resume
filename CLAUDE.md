@@ -4,8 +4,8 @@
 - **엔지니어판** `en/resume.tex`·`ko/resume.tex` → `resume_en.pdf`·`resume_ko.pdf` (프로필 README 가 이 링크를 쓴다 — 경로·이름 유지)
 - **퀀트판** `quant/en/resume.tex`·`quant/ko/resume.tex` → `resume_quant_en.pdf`·`resume_quant_ko.pdf`
 
-`main` 에 푸시하면 CI(`build.yml`)가 네 PDF 를 빌드해 공개 릴리스 `latest` 를 **즉시 덮어쓴다** — 푸시 = 공개 배포.
-그래서 푸시는 사용자가 "푸시"라고 한 뒤에만.
+`main` 에 푸시하면(PR 병합 포함) CI(`build.yml`)가 네 PDF 를 빌드해 공개 릴리스 `latest` 를 **즉시 덮어쓴다** — 푸시·병합 = 공개 배포.
+그래서 `main` 푸시와 `main` 대상 PR 병합은 사용자가 "푸시"라고 한 뒤에만.
 
 ## 지원처별·비공개 이력서는 이 레포가 아니다
 - 회사별 맞춤 이력서·JD·지원 현황(`STATUS.md`)은 **`~/git/resume-private`**(PRIVATE, 기본 브랜치 `master`).
@@ -24,7 +24,7 @@ for d in quant/en quant/ko; do mkdir -p $O/$d; ~/git/resume/tectonic -X compile 
 uv run -q --with pymupdf python -I -c "import pymupdf,sys; [print(f, pymupdf.open(f).page_count) for f in sys.argv[1:]]" $O/en/resume.pdf $O/ko/resume.pdf $O/quant/*/resume.pdf
 ```
 - 빌드 산출물은 scratchpad 로. 레포 안 `resume.pdf` 네 개는 gitignore(CI 가 만든다).
-- 수정 뒤에는 고치기 전 PDF(`gh release download latest`)와 쪽수를 비교해 보고한다(통합판이라 늘어도 된다).
+- 수정 뒤에는 고치기 전 PDF(`gh release download latest -D <scratchpad>/prev`)와 쪽수를 비교해 보고한다(통합판이라 늘어도 된다).
 
 ## 두 판의 차이 — 나머지는 같아야 한다
 - 엔지니어판: 요약은 최적화 → 비트센싱 → 두산 → LLM 에이전트 흐름, 퀀트 프로젝트는 3줄 요약 섹션(경력 뒤), 기술에 Quant Research 줄 없음.
