@@ -123,7 +123,7 @@
       {두산로보틱스 (Doosan Robotics)}{}
       {Data Scientist \& ML Engineer (수석) --- Physical AI Platform Team (신설)}{2025년 8월 -- 현재}
       \resumeItemListStart
-        \resumeItem{\textbf{CAD 없이 원시 Point Cloud에서 고속 표면 피팅}(RBF, RMSE 0.5\,mm 이하)을 자체 개발하고, 그 위에서 로봇 샌딩 \textbf{coverage path 생성을 최적화 문제로 풀어} 수작업 경로 작성을 자동화 --- \textbf{곡률 적응형 경로 최적화}, 표면 법선에 정렬한 공구 자세(TNB 프레임); RMSE, MAE, 최대 오차를 실시간으로 표시하는 3D 검토 대시보드; 이 표면 피팅은 \textbf{내부 기술 검증}에서 경쟁 외부 솔루션을 능가해 전략적 소싱 의사결정에 기여}
+        \resumeItem{\textbf{CAD 없이 원시 point cloud에서 고속 표면 피팅}(RBF, RMSE 0.5\,mm 이하)을 자체 개발하고, 그 위에서 로봇 샌딩 \textbf{coverage path 생성을 최적화 문제로 풀어} 수작업 경로 작성을 자동화 --- \textbf{곡률 적응형 경로 최적화}, 표면 법선에 정렬한 공구 자세(TNB 프레임); RMSE, MAE, 최대 오차를 실시간으로 표시하는 3D 검토 대시보드; 이 표면 피팅은 \textbf{내부 기술 검증}에서 경쟁 외부 솔루션을 능가해 전략적 소싱 의사결정에 기여}
         \resumeItem{로봇 샌딩의 \textbf{물리 기반 표면 품질 모델} 개발 리딩 --- 접촉 압력 → accumulated work → 표면 거칠기(\textbf{Ra}) 환산식을 단독으로 세우고, 직접 설계한 실험으로 보정 계수를 산출한 뒤 \textbf{FEM}으로 GT 확보}
         \resumeItem{\textbf{Surrogate 기반 샌딩 경로 최적화 (NVIDIA 본사 협업 워크숍 발표)} --- 피팅한 표면 위에서, FEM GT를 재현하도록 \textbf{NVIDIA Newton}(VBD)의 물리 파라미터(접촉 강성, 감쇠, 마찰 등)를 보정하고, 이 Newton으로 학습 데이터를 대량 생성해 \textbf{NVIDIA PhysicsNeMo} surrogate와 FEM 잔차를 학습한 residual surrogate 구축(압력장 1회 평가 FEM 약 1시간 → 약 0.24초, \textbf{약 15,000배}); 이 surrogate로 \textbf{Ra가 목표 범위 안에 들어오도록} 경로를 최적화하고 실측 Ra로 검증(목표 대비 10\% 이내 기준에서 \textbf{7\% 이내} 달성), 경로와 모션 최적화에는 강화학습도 적용}
         \resumeItem{\textbf{LLM 에이전트 tool 오케스트레이션}(\textbf{Agentic Robot OS}) --- 작업 지시를 받으면 에이전트가 비전으로 대상을 확인하고, 표면 피팅을 실행한 뒤, 샌딩 tool로 로봇을 움직이도록 여러 tool의 순서를 판단해 호출하는 로직과, 내부에서 surrogate 기반 경로 최적화를 실행하는 샌딩 tool과 \textbf{agentic skill}을 개발}
@@ -180,7 +180,7 @@
         {\textbf{퀀트 최적화 스택} $|$ \emph{Python, SciPy, CVXPY}}{2025 -- 2026}
         \resumeItemListStart
           \resumeItem{\textbf{넥스트증권 API 개발 앰배서더}(2026): 데이터 수집, 백테스트, 실행 파이프라인을 GitHub에 공개한 것을 계기로 미국주식 REST API 베타 공개 전 개발자 인터뷰를 거쳐 앰배서더 계약}
-          \resumeItem{\textbf{포트폴리오와 전략 최적화}: 투자 비중은 제약 이차계획으로, 전략 파라미터는 베이지안 최적화 등으로 탐색해 시간 순 검증으로 비교하고, 시도할수록 커지는 과적합을 통계적으로 걸러 통과한 전략만 채택}
+          \resumeItem{\textbf{포트폴리오와 전략 최적화}: 투자 비중은 제약 이차계획으로, 전략 파라미터는 베이지안 최적화 등으로 탐색해 시간순 검증으로 비교하고, 시도할수록 커지는 과적합을 통계적으로 걸러 통과한 전략만 채택}
           \resumeItem{\textbf{실운영 연결}: 백테스트와 실거래에 같은 코드를 쓰는 실행 엔진, AI 에이전트가 증권사 API를 tool로 호출할 수 있는 \textbf{MCP 서버}와 Python 라이브러리 공개}
         \resumeItemListEnd
   \resumeSubHeadingListEnd
@@ -192,7 +192,7 @@
     \item
     \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{University of Pretoria} & 남아프리카 공화국 \\
-      \textit{\small 공학박사(Ph.D.), 기계공학 --- 수치 최적화} & \textit{\small 2017 -- 2021} \\
+      \textit{\small 공학박사(PhD), 기계공학 --- 수치 최적화} & \textit{\small 2017 -- 2021} \\
       \textit{\small 공학석사(MEng), 기계공학} {\small --- Cum Laude} & \textit{\small 2016} \\
       \textit{\small 공학학사 우등(BEng Honours), 기계공학} {\small --- Cum Laude} & \textit{\small 2015} \\
       \textit{\small 공학학사(BEng), 기계공학} {\small --- Cum Laude} & \textit{\small 2011 -- 2014} \\
@@ -211,7 +211,7 @@
     \small{\item{\textbf{ML \& Scientific Computing}{: PyTorch, TensorFlow, RF-DETR, YOLO, SAM, MediaPipe, PV-RCNN, CenterPoint, DGCNN, LoRA, TensorRT, ONNX, CUDA, OpenCV, CalculiX (FEM), NVIDIA PhysicsNeMo, NVIDIA Newton, NVIDIA Cosmos, MuJoCo, URDF, Stable-Baselines3, ML-Agents, CVXPY, NumPy, SciPy, scikit-learn, statsmodels, pandas}}}
     \small{\item{\textbf{Optimization}{: Problem Formulation, Constrained QP (CVXPY), Linear Assignment (Hungarian), Combinatorial Optimization (Sensor Placement, Pallet Loading), Non-convex \& Stochastic Optimization (Line Search), Multi-fidelity Surrogate-based Optimization, Bayesian Optimization, Coverage Path Planning}}}
     \small{\item{\textbf{LLM \& Agents}{: LLM Agent Tool Orchestration, Agentic Skill, MCP Server, RAG (Vector + Graph + Keyword Hybrid Search), OWL/RDF Ontology}}}
-    \small{\item{\textbf{센서}{: FMCW Radar (4D-Imaging), Camera (RGB, PTZ), LiDAR (ground truth), IMU, GPS}}}
+    \small{\item{\textbf{센서}{: FMCW Radar (4D Imaging), Camera (RGB, PTZ), LiDAR (ground truth), IMU, GPS}}}
     \small{\item{\textbf{전문 영역}{: Numerical Optimization, FEM Simulation, Sensor Fusion, Camera/Radar Time Synchronization, Camera Calibration \& Multi-view Geometry, Signal Processing, 3D Perception, Point Cloud Processing, Semantic Segmentation, Self-supervised Learning, Probabilistic Modeling, Kalman Filter, Bayesian Inference, Surrogate Modeling, Reinforcement Learning, Model Compression (Distillation, Pruning, INT8)}}}
     \small{\item{\textbf{도구}{: Git, GitHub Actions CI, pytest, Docker, Linux, Jupyter, Dash/Plotly, Matplotlib, Airflow, PostgreSQL, TimescaleDB, DuckDB, MySQL, HDF5, asyncio, Roboflow, \LaTeX}}}
     \small{\item{\textbf{언어}{: 한국어(모국어), 영어(유창)}}}
@@ -222,18 +222,18 @@
 \section{주요 논문}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-      \textbf{[IEEE Sensors Journal '25]}\enspace S. Kwak, \underline{Y. Chae}, M. Choi, et al. ``Improved accuracy of track-based integration of radar and vision sensors.'' \textit{IEEE Sensors Journal}, vol. 25, no. 10. \textit{(공동 1저자)} \\[3pt]
-      \textbf{[IEEE Sensors Journal '24]}\enspace C. Park, H.I.~Baek, \underline{Y. Chae}, H.S.~Lim, et al. ``Deep learning-based kick motion recognition in millimeter wave band radar system.'' \textit{IEEE Sensors Journal}, vol. 24, no. 19. \\[3pt]
+      \textbf{[IEEE Sensors Journal '25]}\enspace S. Kwak, \underline{Y. Chae}, M. Choi, et al. ``Improved accuracy of track-based integration of radar and vision sensors.'' \textit{IEEE Sensors Journal}, vol.~25, no.~10. \textit{(공동 1저자)} \\[3pt]
+      \textbf{[IEEE Sensors Journal '24]}\enspace C. Park, H.I.~Baek, \underline{Y. Chae}, H.S.~Lim, et al. ``Deep-learning-based kick motion recognition in millimeter waveband radar system.'' \textit{IEEE Sensors Journal}, vol.~24, no.~19. \\[3pt]
       \textbf{[IEEE RadarConf '24]}\enspace H.I.~Baek, \underline{Y. Chae}, H.S.~Lim, et al. ``Implementation of deep learning-based kick gesture recognition using 60 GHz radar sensor.'' \\[3pt]
       \textbf{[Applied Intelligence '23]}\enspace \underline{Y. Chae}, D.N. Wilke, D. Kafka. ``Gradient-only surrogate to resolve learning rates for robust and consistent training of deep neural networks.'' \textit{Applied Intelligence} (Springer Nature). \\[3pt]
       \textbf{[Advances in AI Reviews '19]}\enspace \underline{Y. Chae}, D.N. Wilke. ``Sub-dimensional surrogates to solve high-dimensional optimization problems in machine learning.'' \textit{Advances in AI Reviews} (IFSA). \\[3pt]
-      \textbf{[Engineering Structures '17]}\enspace \underline{Y. Chae}, D.N. Wilke. ``Heuristic linear algebraic rank-variance formulation for e\ffi{}cient sensor placement.'' \textit{Engineering Structures} (Elsevier).
+      \textbf{[Engineering Structures '17]}\enspace \underline{Y. Chae}, D.N. Wilke. ``Heuristic linear algebraic rank-variance formulation and solution approach for e\ffi{}cient sensor placement.'' \textit{Engineering Structures} (Elsevier).
     }}
  \end{itemize}
 
 %-----------특허-----------
 \needspace{5\baselineskip}
-\section{특허 출원 \normalfont{\small(총 10건, 국내 및 해외 US, EP)}}
+\section{특허 출원 \normalfont{\small(총 10건, 국내 및 해외: US, EP)}}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
       \textbf{2023}\enspace 정확한 환경 인식을 위한 센서 융합 기술, 비정형 skill 수행에 필요한 객체 인식 \\
